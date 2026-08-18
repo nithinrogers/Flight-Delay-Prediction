@@ -96,7 +96,8 @@ def calibrate_probability(raw_prob, dep_hour=12, carrier='AA', month=6, day_of_w
     carrier_mod = CARRIER_RELIABILITY.get(carrier, 0.92)
     season_mod = 1.15 if month in [6, 7, 8, 12, 1, 2] else 0.90
     cong_mod = 0.85 + (origin_congestion * 0.35) if origin_congestion else 1.0
-    weekend_mod = 1.08 if day_of_week in [4, 5, 6] else 0.95
+    us_day_factors = [0.94, 0.92, 0.91, 0.96, 1.08, 1.05, 1.06]
+    weekend_mod = us_day_factors[day_of_week]
 
     scenario_prior = min(0.75, time_prior * carrier_mod * season_mod * cong_mod * weekend_mod)
 
@@ -145,7 +146,8 @@ def calibrate_probability_india(raw_prob, dep_hour=12, carrier='6E', month=6, da
 
     origin_cong = INDIA_AIRPORTS.get(origin, ('', 0.40))[1]
     cong_mod = 1.0 + max(0, (origin_cong - 0.50)) * 1.2
-    weekend_mod = 1.1 if day_of_week in [4, 6] else 0.95
+    day_factors = [0.94, 0.92, 0.91, 0.95, 1.10, 0.97, 1.08]
+    weekend_mod = day_factors[day_of_week]
 
     scenario_prior = min(0.80, time_prior * carrier_mod * season_mod * cong_mod * weekend_mod)
 
@@ -179,8 +181,9 @@ def simulate_raw_prob(dep_hour, carrier, month, origin_congestion, day_of_week):
         score += 0.08
     if origin_congestion and origin_congestion > 0.9:
         score += 0.1
-    if day_of_week in [4, 5]:
-        score += 0.05
+
+    day_mods = [-0.04, -0.06, -0.06, -0.03, 0.05, 0.02, 0.04]
+    score += day_mods[day_of_week]
 
     return max(0.05, min(0.95, score))
 
@@ -607,13 +610,13 @@ def booking_advisor():
         avg_prob = total_prob / max(count, 1)
         days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
-        if avg_prob < 0.18:
+        if avg_prob < 0.25:
             stars = 5
-        elif avg_prob < 0.23:
-            stars = 4
-        elif avg_prob < 0.28:
-            stars = 3
         elif avg_prob < 0.35:
+            stars = 4
+        elif avg_prob < 0.45:
+            stars = 3
+        elif avg_prob < 0.55:
             stars = 2
         else:
             stars = 1

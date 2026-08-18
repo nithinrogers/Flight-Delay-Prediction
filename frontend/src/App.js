@@ -92,7 +92,7 @@ function App() {
           <div className="footer-content">
             <span className="footer-brand">SkyPredict AI</span>
             <span className="footer-sep">|</span>
-            <span>Trained on US DOT BTS Data</span>
+            <span>Dual-Model: US BTS + India DGCA Data</span>
             <span className="footer-sep">|</span>
             <span>XGBoost ML</span>
             <span className="footer-sep">|</span>
