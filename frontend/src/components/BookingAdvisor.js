@@ -89,9 +89,13 @@ function BookingAdvisor() {
 
       {/* Form */}
       <div className="advisor-form-card">
-        <div className="region-toggle" style={{marginBottom: 16}}>
-          <button className={region === 'india' ? 'active' : ''} onClick={() => switchRegion('india')}>India</button>
-          <button className={region === 'us' ? 'active' : ''} onClick={() => switchRegion('us')}>US</button>
+        <div className="advisor-region-switch">
+          <button className={region === 'india' ? 'active' : ''} onClick={() => switchRegion('india')}>
+            <span className="region-flag">IN</span> India Domestic
+          </button>
+          <button className={region === 'us' ? 'active' : ''} onClick={() => switchRegion('us')}>
+            <span className="region-flag">US</span> United States
+          </button>
         </div>
 
         <h3>Select Route & Month</h3>
