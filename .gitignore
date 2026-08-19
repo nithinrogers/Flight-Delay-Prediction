@@ -13,3 +13,10 @@ Screenshot*.png
 desktop.ini
 
 .vercel
+
+# Generated docs/presentation files
+*.pdf
+*.pptx
+generate_*.py
+slide_bg_*.png
+template_page_*.png
